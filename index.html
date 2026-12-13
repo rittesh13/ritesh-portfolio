@@ -36,7 +36,7 @@
   .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
 
   /* HERO */
-  .hero{min-height:100vh;display:flex;align-items:center;color:#fff;
+  .hero{min-height:100vh;display:flex;align-items:center;color:#fff;margin-top:34px;
     background:linear-gradient(100deg,rgba(11,31,58,.96) 0%,rgba(11,31,58,.85) 45%,rgba(11,31,58,.45) 100%),
     url('https://images.unsplash.com/photo-1768839719921-6a554fb3e847?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;padding-top:66px}
   .hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center}
@@ -99,6 +99,31 @@
   input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
   form button{border:0;cursor:pointer;width:100%;font-size:1rem}
 
+  /* DONATION */
+  .fund-strip{position:fixed;top:66px;left:0;right:0;z-index:40;background:var(--gold);color:var(--navy);text-align:center;font-weight:700;font-size:.9rem;padding:7px 12px}
+  .fund-strip a{color:var(--navy);text-decoration:underline;margin-left:8px}
+  .fund{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff}
+  .fund .title h2{color:#fff}
+  .fund-box{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .fund p.note{color:#cfd8e6;margin-bottom:22px}
+  .clock{display:flex;gap:12px;margin:10px 0 26px;flex-wrap:wrap}
+  .clock div{background:rgba(255,255,255,.07);border:1px solid rgba(201,162,39,.5);border-radius:8px;min-width:78px;padding:12px 8px;text-align:center}
+  .clock b{display:block;font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);line-height:1}
+  .clock span{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#cfd8e6}
+  .bar-wrap{background:rgba(255,255,255,.12);border-radius:20px;height:16px;overflow:hidden}
+  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#f0d56b);border-radius:20px;transition:width 1.5s ease}
+  .bar-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:.95rem;color:#cfd8e6}
+  .bar-meta b{color:var(--gold)}
+  .uses{list-style:none;margin-top:22px;color:#cfd8e6}
+  .uses li{margin-bottom:6px}
+  .qr-card{background:#fff;color:var(--navy);border-radius:10px;padding:26px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+  .qr-card h3{margin-bottom:6px}
+  #qr{display:flex;justify-content:center;margin:14px auto}
+  .upi{font-weight:700;background:var(--bg);border:1px dashed var(--gold);border-radius:6px;padding:8px 10px;margin:10px 0;word-break:break-all}
+  .qr-card .btn{width:100%;margin-top:8px;cursor:pointer;font-size:.95rem}
+  .apps{font-size:.8rem;color:var(--muted);margin-top:10px}
+  @media (max-width:860px){.fund-box{grid-template-columns:1fr}}
+
   footer{background:var(--navy);color:#b9c3d3;padding:40px 0;text-align:center;font-size:.9rem}
   footer .disc{max-width:760px;margin:12px auto 0;font-size:.8rem;color:#8e9bb0}
   footer a{color:var(--gold)}
@@ -130,10 +155,13 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#achievements">Achievements</a></li>
       <li><a href="#writings">Writings</a></li>
+      <li><a href="#support" style="color:var(--gold)">Support</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
+
+<div class="fund-strip">🎓 Help fund my LL.B. at CNLU — <span id="stripLeft">…</span> left<a href="#support">Donate via UPI</a></div>
 
 <!-- HERO -->
 <header class="hero" id="home">
@@ -145,7 +173,7 @@
       <p class="quote">“Injustice anywhere is a threat to justice everywhere.” — Martin Luther King Jr.</p>
       <div class="btns">
         <a href="#contact" class="btn btn-gold">Connect With Me</a>
-        <a href="#about" class="btn btn-line">Know More</a>
+        <a href="#support" class="btn btn-line">Support My Education</a>
       </div>
     </div>
     <div class="photo">
@@ -243,6 +271,41 @@
   </div>
 </section>
 
+<!-- SUPPORT / DONATION -->
+<section id="support" class="fund">
+  <div class="wrap">
+    <div class="title reveal"><h2>Support My Legal Education</h2><div class="bar"></div></div>
+    <div class="fund-box">
+      <div class="reveal">
+        <p class="note">I am a law student pursuing LL.B. (Hons.) at CNLU (2026 – 2029). Your contribution, however small, goes directly towards my education. Every rupee is used only for my studies.</p>
+        <div style="color:var(--gold);font-weight:700;letter-spacing:1px">TIME LEFT FOR THIS FUND</div>
+        <div class="clock">
+          <div><b id="cd-d">00</b><span>Days</span></div>
+          <div><b id="cd-h">00</b><span>Hours</span></div>
+          <div><b id="cd-m">00</b><span>Minutes</span></div>
+          <div><b id="cd-s">00</b><span>Seconds</span></div>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" id="fundBar"></div></div>
+        <div class="bar-meta"><span>Raised <b id="fundRaised">₹0</b></span><span id="fundPct">0%</span><span>Goal <b id="fundGoal">₹0</b></span></div>
+        <ul class="uses">
+          <li>📘 Tuition &amp; semester fees</li>
+          <li>📚 Law books &amp; bare acts</li>
+          <li>🏛️ Moot court &amp; research expenses</li>
+        </ul>
+      </div>
+      <div class="qr-card reveal">
+        <h3>Donate via UPI</h3>
+        <div style="color:var(--muted);font-size:.9rem">Scan with any UPI app</div>
+        <div id="qr"></div>
+        <div class="upi" id="upiText"></div>
+        <a class="btn btn-gold" id="payBtn" href="#">Pay with UPI App</a>
+        <button class="btn btn-line" style="color:var(--navy)" id="copyBtn" type="button">Copy UPI ID</button>
+        <div class="apps">Works with Google Pay · PhonePe · Paytm · BHIM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap">
@@ -286,7 +349,38 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
+  /* ===== EDIT THESE FUND SETTINGS ===== */
+  const FUND = {
+    upiId:    "8527149852@axl",          // your UPI ID
+    payee:    "Ritesh Kumar",
+    goal:     100000,                    // target amount in ₹
+    raised:   0,                         // update this as you receive donations
+    deadline: "2027-06-30T23:59:59+05:30" // fund closing date
+  };
+  /* ==================================== */
+  const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+  const upiLink = "upi://pay?pa=" + encodeURIComponent(FUND.upiId) + "&pn=" + encodeURIComponent(FUND.payee) + "&cu=INR&tn=" + encodeURIComponent("Education Fund");
+  new QRCode(document.getElementById("qr"), {text: upiLink, width: 190, height: 190, colorDark: "#0B1F3A", colorLight: "#ffffff"});
+  document.getElementById("upiText").textContent = FUND.upiId;
+  document.getElementById("payBtn").href = upiLink;
+  document.getElementById("copyBtn").onclick = function(){ navigator.clipboard.writeText(FUND.upiId).then(() => { this.textContent = "Copied ✓"; setTimeout(() => this.textContent = "Copy UPI ID", 2000); }); };
+  const pct = Math.min(100, Math.round(FUND.raised / FUND.goal * 100));
+  document.getElementById("fundRaised").textContent = inr(FUND.raised);
+  document.getElementById("fundGoal").textContent = inr(FUND.goal);
+  document.getElementById("fundPct").textContent = pct + "% funded";
+  setTimeout(() => document.getElementById("fundBar").style.width = Math.max(pct, 2) + "%", 400);
+  const end = new Date(FUND.deadline).getTime(), pad = n => String(n).padStart(2, "0");
+  function tick(){
+    let t = Math.max(0, end - Date.now());
+    const d = Math.floor(t / 864e5), h = Math.floor(t % 864e5 / 36e5), m = Math.floor(t % 36e5 / 6e4), s = Math.floor(t % 6e4 / 1e3);
+    document.getElementById("cd-d").textContent = pad(d); document.getElementById("cd-h").textContent = pad(h);
+    document.getElementById("cd-m").textContent = pad(m); document.getElementById("cd-s").textContent = pad(s);
+    document.getElementById("stripLeft").textContent = t ? d + " days" : "fund closed";
+  }
+  tick(); setInterval(tick, 1000);
+
   document.getElementById('yr').textContent = new Date().getFullYear();
   document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => document.querySelector('.links').classList.remove('open')));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), {threshold:.12});
